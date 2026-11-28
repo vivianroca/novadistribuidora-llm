@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novadistribuidora-llm"
+version = "0.1.0"
+description = "Lab 3 para interpretación de pedidos de NovaDistribuidora"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.115.12",
+    "langchain==0.3.25",
+    "langchain-openai==0.3.18",
+    "mlflow==2.22.0",
+    "pyarrow==19.0.1",
+    "pydantic==2.11.5",
+    "python-dotenv==1.2.4",
+    "uvicorn==0.34.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "pytest-cov==6.1.1"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

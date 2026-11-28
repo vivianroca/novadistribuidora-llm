@@ -1,0 +1,22 @@
+# Plan de implementación — Lab 3
+
+- [ ] F01 Preparación (R01–R02): repo, dev, archivos guía, gitignore, dependencias base. No llamadas al LLM.
+- [x] F02 Datos (R03): cargar con pyarrow, verificar valores, llaves y relaciones; informe de perfilamiento; analizar contradicciones con casos. Evidencia: `PERFILAMIENTO_DATOS.md`; sin discrepancias numéricas/estructurales. Decisión de `pendientes[].opciones` registrada en `DECISIONES.md`.
+- [x] F03 Motor (R04–R16): funciones deterministas tipadas, catálogo oficial, reglas y respuesta; sin LLM. Verificaciones básicas ejecutadas; R04 queda parcial por evaluación lingüística más amplia en F08. Los casos de habitual sin historial/empate y pedido vaciado se conservan como errores explícitos pendientes de política (`DECISIONES.md`).
+- [x] F04 Tests (R17,R22): 40 pruebas pytest del motor, casos límite, combinaciones y excepciones documentadas; defensa del esquema/dominio ante instrucciones y SKU no válidos. Cobertura: 100 % en `catalog.py`, `engine.py` y `models.py`. R17/R22 siguen parciales hasta validar seguridad del extractor real y contrato API en F05/F06. Compatibilidad HTTP pendiente según `DECISIONES.md` D05.
+- [x] F05-A Configuración LangChain/OpenRouter (parte de R18): fábrica de `ChatOpenAI` configurable por entorno y pruebas mock; versiones instaladas revisadas, sin llamada de red. Evidencia y variables en `DECISIONES.md` D06 y `.env.example`.
+- [x] F05-B Extractor estructurado (parte de R04, R17–R19, R22): extractor Pydantic mediante function calling, catálogo/alias en contexto y suite mock implementados. Suite completa: 77 aprobadas; cobertura 100 % en módulos de dominio y LLM. Modelo configurado verificado con soporte `tools`; un smoke real sin reintentos completado. Evidencia en `DECISIONES.md` D07.
+- [x] F05-C Integración extractor/motor (parte de R04, R17–R19, R22): servicio y recuperación local de alias implementados; suite completa 89 aprobadas; el caso ambiguo corregido fue validado con una llamada real sin reintentos. Estado, ausencia de líneas, opciones A06/A07 y fecha calculada por motor cumplieron política. Evidencia en `DECISIONES.md` D08–D10.
+- [x] F05 LangChain/OpenRouter (R18–R19): configuración, extractor estructurado e integración validados con mocks y smoke cases reales; DeepSeek verificado para `tools/function_calling`. Cierre de implementación F05; comparación de modelos, evaluación formal y cobertura amplia de R04/R17/R19 siguen en F08. No se declara modelo definitivo. Evidencia en `DECISIONES.md` D06–D10.
+- [ ] F05-D Alternativa ReAct, sin reemplazar Chain baseline: F05-D1 (R33) análisis de compatibilidad y diseño completado, sin cambiar dependencias ni implementar agente; F05-D2 (R34) implementación y pruebas queda pendiente de autorización. Evidencia F05-D1 en `DECISIONES.md` D11.
+- [ ] F06 API (R20–R22): contrato y tests HTTP sin modelo real.
+- [ ] F07 Docker/MLflow (R23–R25): servicios, tracing, health, interrupción temporal MLflow.
+- [ ] F08 Evaluación (R26–R28, R34): 84 publicados + propios independientes; incluir cantidad_no_convertible (0 publicados), manipulación de precios/crédito, límites y combinaciones. Comparar Chain baseline vs ReAct con el mismo modelo, datos/casos y métricas; registrar errores, tokens, costo real o estimado explícito, p50/p95. No filtrar casos fallidos. No usar esperado como entrada al modelo.
+- [ ] F09 Documentación (R29–R30): README, decisiones, evidencia real; actualizar matriz con pruebas.
+- [ ] F10 Entrega (R31–R32): clon limpio, validar caída MLflow y contratos, PR, tag entrega-lab3, verificar acceso remoto.
+
+## Puertas de control
+No avanzar si pruebas de la fase fallan. No marcar completado solo por generación de código. No modificar reglas ni casos oficiales. Registrar decisiones y supuestos; resolver vacíos de política antes de implementar comportamiento. El modelo y presupuesto de evaluación quedan pendientes de autorización. Usar un solo experimento de comparación como propuesta, con trazas y ejecuciones distinguibles.
+
+## Primer prompt para Codex (solo cuando los insumos estén en el proyecto)
+Lee AGENTS.md, REQUERIMIENTOS.md y PLAN.md. Ejecuta únicamente F01 (R01–R02). Inspecciona primero el estado del repositorio y reutiliza lo existente. Crea estructura mínima, gitignore para secretos e insumos oficiales, .env.example sin claves y configuración Python 3.12. No implementes negocio, no llames OpenRouter, no hagas commit ni push. Verifica que los datos y .env estén ignorados. Reporta cambios, verificaciones y pendientes; detente.
