@@ -1,0 +1,40 @@
+{
+  "method": "Read-only recovery from persisted MLflow CHAT_MODEL span metadata. Only actual ChatOpenAI spans were summed; wrapper spans were excluded.",
+  "records": [
+    {
+      "architecture": "react",
+      "case_id": "D004",
+      "cost_usd": 0.000734199849,
+      "input_tokens": 1189,
+      "method": "sum of two persisted CHAT_MODEL spans; LangGraph parent model spans excluded",
+      "model": "google/gemini-3.5-flash-lite",
+      "model_calls": 2,
+      "output_tokens": 151,
+      "tools_used": [
+        "buscar_producto"
+      ],
+      "trace_id": "tr-e9a7153806957b62243a23a6c76c4f6e"
+    },
+    {
+      "architecture": "chain",
+      "case_id": "E010",
+      "cost_usd": 0.001287599844,
+      "input_tokens": 2992,
+      "method": "single persisted CHAT_MODEL span",
+      "model": "google/gemini-3.5-flash-lite",
+      "model_calls": 1,
+      "output_tokens": 156,
+      "tools_used": [],
+      "trace_id": "tr-74e48e8df4a6f4fbf14d871c571c19bc"
+    }
+  ],
+  "unrecovered": [
+    {
+      "architecture": "react",
+      "case_id": "D069",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "reason": "MLflow returns RESOURCE_DOES_NOT_EXIST for this trace; no OpenRouter generation ID was recorded, so individual usage cannot be queried or attributed.",
+      "trace_id": "tr-1398054833e2b37eb6a28b76f62c921b"
+    }
+  ]
+}

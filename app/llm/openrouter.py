@@ -8,7 +8,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Mapping
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlparse
+from urllib.parse import quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 from dotenv import load_dotenv
@@ -112,8 +112,9 @@ def verify_model_supports_function_calling(
     settings: OpenRouterSettings,
     *,
     timeout_seconds: float = 15.0,
+    require_structured_output: bool = False,
 ) -> tuple[str, ...]:
-    """Confirma slug exacto y parámetro `tools`; no imprime ni registra la clave."""
+    """Confirma slug exacto, tools y opcionalmente JSON Schema; no revela credenciales."""
     query = urlencode({"q": settings.model})
     request = Request(
         f"{settings.base_url}/models?{query}",
@@ -148,4 +149,62 @@ def verify_model_supports_function_calling(
         raise ModelVerificationError(
             f"El modelo {settings.model!r} no anuncia soporte para tools/function_calling"
         )
+    if require_structured_output and not ({"response_format", "structured_outputs"} & set(supported)):
+        raise ModelVerificationError(
+            f"El modelo {settings.model!r} no anuncia soporte para salida estructurada JSON"
+        )
     return supported
+
+
+def get_model_catalog_entry(
+    settings: OpenRouterSettings, *, timeout_seconds: float = 15.0
+) -> dict[str, object]:
+    """Obtiene solo metadatos públicos y proveedores activos para el slug exacto.
+
+    No devuelve headers, clave, prompts ni contenido de solicitudes.
+    """
+    query = urlencode({"q": settings.model})
+    request = Request(
+        f"{settings.base_url}/models?{query}",
+        headers={"Accept": "application/json", "Authorization": f"Bearer {settings.api_key}"},
+        method="GET",
+    )
+    try:
+        with urlopen(request, timeout=timeout_seconds) as response:
+            payload = response.read()
+        rows = json.loads(payload)["data"]
+    except HTTPError as exc:
+        raise ModelVerificationError(f"No se pudo consultar el catálogo (HTTP {exc.code})") from None
+    except (URLError, TimeoutError, OSError, json.JSONDecodeError, KeyError, TypeError):
+        raise ModelVerificationError("No se pudo consultar el catálogo de modelos") from None
+    selected = next((row for row in rows if isinstance(row, dict) and row.get("id") == settings.model), None)
+    if selected is None:
+        raise ModelVerificationError(f"El modelo {settings.model!r} no aparece en el catálogo")
+
+    endpoint_path = quote(settings.model, safe="/")
+    endpoint_request = Request(
+        f"{settings.base_url}/models/{endpoint_path}/endpoints",
+        headers={"Accept": "application/json", "Authorization": f"Bearer {settings.api_key}"},
+        method="GET",
+    )
+    providers: list[str] = []
+    try:
+        with urlopen(endpoint_request, timeout=timeout_seconds) as response:
+            endpoint_payload = json.loads(response.read())
+        endpoint_rows = endpoint_payload.get("data", {}).get("endpoints", ())
+        providers = sorted({
+            str(item.get("provider_name")) for item in endpoint_rows
+            if isinstance(item, dict) and item.get("provider_name")
+        })
+    except (HTTPError, URLError, TimeoutError, OSError, json.JSONDecodeError, AttributeError, TypeError):
+        # Model listing is still useful; availability will be recorded as unverified.
+        providers = []
+    return {
+        "id": selected.get("id"),
+        "name": selected.get("name"),
+        "context_length": selected.get("context_length"),
+        "pricing": selected.get("pricing"),
+        "supported_parameters": tuple(selected.get("supported_parameters") or ()),
+        "available_providers": tuple(providers),
+        "availability_verified": bool(providers),
+    }

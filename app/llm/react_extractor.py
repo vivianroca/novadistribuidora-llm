@@ -292,10 +292,14 @@ def _sum_available(values):
 
 
 def _sum_usages(usages) -> ExtractionUsage:
+    providers = tuple(dict.fromkeys(u.effective_provider for u in usages if u.effective_provider))
+    models = tuple(dict.fromkeys(u.effective_model for u in usages if u.effective_model))
     return ExtractionUsage(
         input_tokens=_sum_available(usage.input_tokens for usage in usages),
         output_tokens=_sum_available(usage.output_tokens for usage in usages),
         cost=_sum_available(usage.cost for usage in usages),
+        effective_provider=providers[0] if len(providers) == 1 else (",".join(providers) if providers else None),
+        effective_model=models[0] if len(models) == 1 else (",".join(models) if models else None),
     )
 
 
@@ -322,7 +326,15 @@ class _AsyncLoopRunner:
         asyncio.set_event_loop(loop)
         self._loop = loop
         self._ready.set()
-        loop.run_forever()
+        try:
+            loop.run_forever()
+        finally:
+            pending = asyncio.all_tasks(loop)
+            for task in pending:
+                task.cancel()
+            if pending:
+                loop.run_until_complete(asyncio.gather(*pending, return_exceptions=True))
+            loop.close()
 
     def invoke(self, coroutine, *, timeout_seconds: float):
         assert self._loop is not None
@@ -332,6 +344,12 @@ class _AsyncLoopRunner:
         except FutureTimeout:
             future.cancel()
             raise
+
+    def close(self, timeout_seconds: float = 5.0) -> None:
+        if self._loop is None or not self._loop.is_running():
+            return
+        self._loop.call_soon_threadsafe(self._loop.stop)
+        self._thread.join(timeout_seconds)
 
 
 _ASYNC_LOOP_RUNNER: _AsyncLoopRunner | None = None
@@ -345,6 +363,21 @@ def _get_async_loop_runner() -> _AsyncLoopRunner:
             if _ASYNC_LOOP_RUNNER is None:
                 _ASYNC_LOOP_RUNNER = _AsyncLoopRunner()
     return _ASYNC_LOOP_RUNNER
+
+
+def start_react_runtime() -> None:
+    """Inicializa el event loop ReAct durante el lifespan de la aplicación."""
+    _get_async_loop_runner()
+
+
+def stop_react_runtime() -> None:
+    """Cancela tareas y cierra el loop persistente al cerrar la aplicación."""
+    global _ASYNC_LOOP_RUNNER
+    with _ASYNC_LOOP_RUNNER_LOCK:
+        runner = _ASYNC_LOOP_RUNNER
+        _ASYNC_LOOP_RUNNER = None
+    if runner is not None:
+        runner.close()
 
 
 _SECRET_PATTERNS = (

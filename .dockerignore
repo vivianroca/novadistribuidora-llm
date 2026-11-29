@@ -10,6 +10,11 @@ referencias/
 politicas.md
 catalogo_problemas.md
 
+# Local MLflow metadata may contain traces and must not enter the build context.
+mlflow.db
+mlruns/
+mlartifacts/
+
 # Repository and generated files
 .git/
 .venv/

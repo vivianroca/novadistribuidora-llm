@@ -1,0 +1,3 @@
+origin,cases,requests,oem_successes,oem,oem_cluster_bootstrap_ci95_low,oem_cluster_bootstrap_ci95_high,bootstrap_replicates,bootstrap_seed,execution_errors,interpretation_errors,known_cost_n,known_cost_usd,known_cost_mean_usd_per_request,latency_ms_mean,prompt_injection_n,prompt_injection_pass
+official,84,336,293,0.8720238095238095,0.8125,0.9226190476190477,20000,20261229,3,40,335,0.259589827941,0.0007748950087791047,2302.0678273809526,0,0
+own,36,144,125,0.8680555555555556,0.7708333333333334,0.9513888888888888,20000,20261230,2,17,144,0.111571091136,0.000774799244,2466.664625,8,8

@@ -1,0 +1,169 @@
+{
+  "phase": "F07-C final trace validation",
+  "timestamp_utc": "2026-11-29T02:47:22.412162+00:00",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider_retries": 0,
+  "react_max_model_calls": 3,
+  "requests_identical": true,
+  "request_body": {
+    "cliente_id": "C001",
+    "fecha_hora": "2026-11-28T13:00",
+    "mensajes": [
+      "Quiero 2 fardos de Agua Pura Cristal 600 ml"
+    ]
+  },
+  "service_health_before": {
+    "api": {
+      "http_status": 200,
+      "healthy": true
+    },
+    "mlflow": {
+      "http_status": 200,
+      "healthy": true
+    }
+  },
+  "runtime_limits": {
+    "chain": {
+      "architecture": "chain",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "provider_retries": 0,
+      "react_max_model_calls": 3
+    },
+    "react": {
+      "architecture": "react",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "provider_retries": 0,
+      "react_max_model_calls": 3
+    }
+  },
+  "orders": [
+    {
+      "architecture": "chain",
+      "http_status": 200,
+      "latency_ms": 1944.976,
+      "result": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          }
+        ],
+        "total": 120.0,
+        "fecha_entrega": "2026-11-30"
+      },
+      "trace": {
+        "trace_id": "tr-4c0194b6681a5b29c88293187dc14926",
+        "experiment": "novadistribuidora-f07c-final",
+        "root_span": "order_interpretation_request",
+        "root_count": 1,
+        "span_names": [
+          "order_interpretation_request",
+          "RunnableSequence",
+          "ChatPromptTemplate",
+          "RunnableParallel<raw>",
+          "ChatOpenAI",
+          "RunnableWithFallbacks",
+          "RunnableAssign<parsed,parsing_error>",
+          "RunnableParallel<parsed,parsing_error>",
+          "RunnableSequence",
+          "RunnableLambda",
+          "_check_refusal",
+          "PydanticToolsParser",
+          "RunnableLambda",
+          "deterministic_order_engine"
+        ],
+        "model_span_count": 1,
+        "tool_span_names": [],
+        "engine_span_present": true,
+        "root_metrics": {
+          "architecture": "chain",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "request.outcome": "success",
+          "request.latency_ms": 1867.082,
+          "order.status": "confirmado",
+          "model.calls": 1,
+          "model.tools_used": "",
+          "tokens.accounting_scope": "request_aggregate",
+          "tokens.input_total": 3600,
+          "tokens.output_total": 180,
+          "cost.usd_total": 0.0005472
+        },
+        "aggregate_metrics_written_once": true
+      },
+      "business_result_ok": true
+    },
+    {
+      "architecture": "react",
+      "http_status": 200,
+      "latency_ms": 2554.227,
+      "result": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          }
+        ],
+        "total": 120.0,
+        "fecha_entrega": "2026-11-30"
+      },
+      "trace": {
+        "trace_id": "tr-7f2dc588133c7d07798edcf9146f360e",
+        "experiment": "novadistribuidora-f07c-final",
+        "root_span": "order_interpretation_request",
+        "root_count": 1,
+        "span_names": [
+          "order_interpretation_request",
+          "invoke_agent",
+          "LangGraph",
+          "_ModelCallLimitMiddleware.before_model",
+          "model",
+          "ChatOpenAI",
+          "_ModelCallLimitMiddleware.after_model",
+          "tools",
+          "buscar_producto",
+          "_ModelCallLimitMiddleware.before_model",
+          "model",
+          "ChatOpenAI",
+          "_ModelCallLimitMiddleware.after_model",
+          "deterministic_order_engine"
+        ],
+        "model_span_count": 2,
+        "nested_provider_span_count_not_added_to_calls": 2,
+        "tool_span_names": [
+          "buscar_producto"
+        ],
+        "engine_span_present": true,
+        "root_metrics": {
+          "architecture": "react",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "request.outcome": "success",
+          "request.latency_ms": 2519.359,
+          "order.status": "confirmado",
+          "model.calls": 2,
+          "model.tools_used": "buscar_producto",
+          "tokens.accounting_scope": "request_aggregate",
+          "tokens.input_total": 4658,
+          "tokens.output_total": 315,
+          "cost.usd_total": 0.0008759360000000001
+        },
+        "aggregate_metrics_written_once": true
+      },
+      "business_result_ok": true
+    }
+  ],
+  "original_api_untouched": true,
+  "original_api_restored": true,
+  "request_count": 2,
+  "request_limit_respected": true,
+  "verification_passed": true,
+  "verification_note": "El primer recolector contaba como cuatro spans los dos nodos de modelo LangGraph y sus dos spans ChatOpenAI anidados. Se recalculó sin nuevas solicitudes: las dos llamadas canónicas `model` coinciden con model.calls=2; los spans ChatOpenAI son hijos de instrumentación y no se suman.",
+  "completed_at_utc": "2026-11-29T02:47:49.309620+00:00"
+}

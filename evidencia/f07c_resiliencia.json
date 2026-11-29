@@ -1,0 +1,327 @@
+{
+  "phase": "F07-C",
+  "timestamp_utc": "2026-11-29T01:47:40.986833+00:00",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider_retries": 0,
+  "react_max_model_calls": 3,
+  "host_ports": {
+    "api_original": 8000,
+    "chain_temp": 8001,
+    "react_temp": 8002,
+    "mlflow": 5001
+  },
+  "internal_mlflow_uri": "http://mlflow:5000",
+  "request_count": 5,
+  "checks": [
+    {
+      "name": "compose_config_q",
+      "passed": true
+    },
+    {
+      "name": "initial_health",
+      "api_http": 200,
+      "mlflow_http": 200,
+      "passed": true
+    },
+    {
+      "name": "runtime_limits_chain",
+      "passed": true,
+      "architecture": "chain",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "provider_retries": 0,
+      "react_max_model_calls": 3
+    },
+    {
+      "name": "runtime_limits_react",
+      "passed": true,
+      "architecture": "react",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "provider_retries": 0,
+      "react_max_model_calls": 3
+    },
+    {
+      "name": "stop_mlflow_only",
+      "passed": true
+    },
+    {
+      "name": "health_mlflow_down_chain",
+      "http_status": 200,
+      "state": "degradado",
+      "passed": true
+    },
+    {
+      "name": "health_mlflow_down_react",
+      "http_status": 200,
+      "state": "degradado",
+      "passed": true
+    },
+    {
+      "name": "health_recovered",
+      "http_status": 200,
+      "state": "ok",
+      "passed": true
+    }
+  ],
+  "orders": [
+    {
+      "label": "baseline_chain",
+      "architecture": "chain",
+      "input": {
+        "cliente_id": "C001",
+        "fecha_hora": "2026-11-28T13:00",
+        "mensajes": [
+          "Quiero 2 fardos de Agua Pura Cristal 600 ml"
+        ]
+      },
+      "http_status": 200,
+      "http_response": {
+        "cliente_id": "C001",
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          }
+        ],
+        "total": 120.0,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "Pedido recibido para el 2026-11-30. Total: Q120.00. ¡Gracias!"
+      },
+      "request_error_type": null,
+      "latency_ms": 3254.842,
+      "trace": null,
+      "trace_expected": true,
+      "trace_persisted": false,
+      "expected_business_result": true
+    },
+    {
+      "label": "baseline_react",
+      "architecture": "react",
+      "input": {
+        "cliente_id": "C001",
+        "fecha_hora": "2026-11-28T13:00",
+        "mensajes": [
+          "Quiero 2 fardos de Agua Pura Cristal 600 ml"
+        ]
+      },
+      "http_status": 200,
+      "http_response": {
+        "cliente_id": "C001",
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          }
+        ],
+        "total": 120.0,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "Pedido recibido para el 2026-11-30. Total: Q120.00. ¡Gracias!"
+      },
+      "request_error_type": null,
+      "latency_ms": 2957.199,
+      "trace": null,
+      "trace_expected": true,
+      "trace_persisted": false,
+      "expected_business_result": true
+    },
+    {
+      "label": "mlflow_down_chain",
+      "architecture": "chain",
+      "input": {
+        "cliente_id": "C001",
+        "fecha_hora": "2026-11-28T13:00",
+        "mensajes": [
+          "Quiero 2 fardos de Agua Pura Cristal 600 ml"
+        ]
+      },
+      "http_status": 200,
+      "http_response": {
+        "cliente_id": "C001",
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          }
+        ],
+        "total": 120.0,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "Pedido recibido para el 2026-11-30. Total: Q120.00. ¡Gracias!"
+      },
+      "request_error_type": null,
+      "latency_ms": 2689.759,
+      "trace": null,
+      "trace_expected": false,
+      "trace_persisted": false,
+      "expected_business_result": true
+    },
+    {
+      "label": "mlflow_down_react",
+      "architecture": "react",
+      "input": {
+        "cliente_id": "C001",
+        "fecha_hora": "2026-11-28T13:00",
+        "mensajes": [
+          "Quiero 2 fardos de Agua Pura Cristal 600 ml"
+        ]
+      },
+      "http_status": 200,
+      "http_response": {
+        "cliente_id": "C001",
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          }
+        ],
+        "total": 120.0,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "Pedido recibido para el 2026-11-30. Total: Q120.00. ¡Gracias!"
+      },
+      "request_error_type": null,
+      "latency_ms": 2306.318,
+      "trace": null,
+      "trace_expected": false,
+      "trace_persisted": false,
+      "expected_business_result": true
+    },
+    {
+      "label": "recovered_chain",
+      "architecture": "chain",
+      "input": {
+        "cliente_id": "C001",
+        "fecha_hora": "2026-11-28T13:00",
+        "mensajes": [
+          "Quiero 2 fardos de Agua Pura Cristal 600 ml"
+        ]
+      },
+      "http_status": 200,
+      "http_response": {
+        "cliente_id": "C001",
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          }
+        ],
+        "total": 120.0,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "Pedido recibido para el 2026-11-30. Total: Q120.00. ¡Gracias!"
+      },
+      "request_error_type": null,
+      "latency_ms": 1458.819,
+      "trace": null,
+      "trace_expected": true,
+      "trace_persisted": false,
+      "expected_business_result": true
+    }
+  ],
+  "restoration": {
+    "mlflow_started": true,
+    "original_api_untouched": true,
+    "mlflow_start_command_passed": true,
+    "mlflow_health_http": 200,
+    "original_api_healthy": true,
+    "mlflow_down": false
+  },
+  "baseline_comparison": {
+    "identical_input": true,
+    "same_business_result": true,
+    "chain": {
+      "estado": "confirmado",
+      "lineas": [
+        {
+          "sku": "B07",
+          "cantidad": 2,
+          "precio_unitario": 60.0,
+          "descuento_pct": 0,
+          "subtotal": 120.0
+        }
+      ],
+      "total": 120.0,
+      "fecha_entrega": "2026-11-30",
+      "sustituciones": [],
+      "pendientes": [],
+      "motivos_revision": []
+    },
+    "react": {
+      "estado": "confirmado",
+      "lineas": [
+        {
+          "sku": "B07",
+          "cantidad": 2,
+          "precio_unitario": 60.0,
+          "descuento_pct": 0,
+          "subtotal": 120.0
+        }
+      ],
+      "total": 120.0,
+      "fecha_entrega": "2026-11-30",
+      "sustituciones": [],
+      "pendientes": [],
+      "motivos_revision": []
+    }
+  },
+  "completed_at_utc": "2026-11-29T01:48:05.811184+00:00",
+  "request_limit_respected": true,
+  "verification_passed": false,
+  "diagnostico": {
+    "cause_of_prior_120s_timeouts": "No se puede atribuir concluyentemente: los procesos temporales y sus logs de esa ejecución ya no existían. Reproducción actual con HTTP TestClient, Chain/RunnableLambda local y MLflow real detenido: 15 ms, HTTP 200.",
+    "confirmed_tracing_fault": "El servidor MLflow 3.18.0 rechazaba Host mlflow:5000 con HTTP 403 Invalid Host header; health HTTP 200 no detectaba esta falla.",
+    "fix_applied_after_five_real_requests": "Allowlist explícita en Compose para mlflow:5000 y loopback; timeout HTTP MLflow 2 s por defecto (máximo 5) y cero reintentos.",
+    "real_orders_trace_status": "No se encontraron trazas de los cinco pedidos reales. Las tres solicitudes que requerían MLflow estaban en la ventana previa a la corrección de allowlist; no se repitieron para respetar el máximo de cinco.",
+    "simulated_persisted_trace_ids_after_fix": {
+      "chain": "tr-641a4b8fd8e83d7b1e3e84eff2ce993b",
+      "react": "tr-2f68e3231ce8abc2e2702cefc9aa3d9f"
+    },
+    "same_process_outage_recovery": {
+      "health_sequence": ["degradado", "ok"],
+      "outage_http_status": 200,
+      "outage_latency_ms": 18.551,
+      "recovered_http_status": 200,
+      "recovered_latency_ms": 85.357,
+      "recovered_trace_id": "tr-0db185cc86a9e94828e2fada3a8ba52c",
+      "recovered_trace_persisted": true,
+      "spans": ["order_interpretation_request", "RunnableLambda", "deterministic_order_engine"],
+      "api_process_restarted": false
+    },
+    "simulated_trace_metrics": {
+      "chain": {"root_span": "order_interpretation_request", "spans": ["order_interpretation_request", "RunnableLambda", "deterministic_order_engine"], "latency_ms": 104.527, "model_calls": 1, "tokens_input": null, "tokens_output": null, "cost_usd": null, "tools": []},
+      "react": {"root_span": "order_interpretation_request", "spans": ["order_interpretation_request", "invoke_agent", "LangGraph", "model", "tools", "buscar_producto", "deterministic_order_engine"], "latency_ms": 99.812, "model_calls": 2, "tokens_input": 20, "tokens_output": 4, "cost_usd": null, "tools": ["buscar_producto"]}
+    },
+    "real_tokens_cost_tools": "No disponibles en los registros conservados; no inferidos."
+  }
+}

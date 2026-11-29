@@ -73,6 +73,8 @@ class ExtractionUsage:
     input_tokens: int | None = None
     output_tokens: int | None = None
     cost: float | None = None
+    effective_provider: str | None = None
+    effective_model: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -203,10 +205,14 @@ def _usage_from_message(message: Any) -> ExtractionUsage:
     prompt_tokens = usage.get("input_tokens", provider_usage.get("prompt_tokens"))
     completion_tokens = usage.get("output_tokens", provider_usage.get("completion_tokens"))
     cost = provider_usage.get("cost", provider_usage.get("total_cost"))
+    effective_provider = response_metadata.get("provider_name") or response_metadata.get("provider")
+    effective_model = response_metadata.get("model_name") or response_metadata.get("model")
     return ExtractionUsage(
         input_tokens=_valid_count(prompt_tokens),
         output_tokens=_valid_count(completion_tokens),
         cost=_valid_cost(cost),
+        effective_provider=effective_provider if isinstance(effective_provider, str) else None,
+        effective_model=effective_model if isinstance(effective_model, str) else None,
     )
 
 

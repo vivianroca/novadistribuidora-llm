@@ -1,0 +1,8 @@
+{
+  "run_id": "c17d8d52db484ced97c0c5ca9d7e26a5",
+  "trace_ids": [
+    "tr-58eaaa290c33798fef070f07b6835811",
+    "tr-e1822b27fc43f5c320038143d5f3c357"
+  ],
+  "note": "Tokens, costo y llamadas se conservan en la traza root; no duplicados como m\u00e9tricas MLflow."
+}

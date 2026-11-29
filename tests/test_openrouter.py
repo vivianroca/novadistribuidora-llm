@@ -11,6 +11,7 @@ from app.llm.openrouter import (
     ModelVerificationError,
     OpenRouterSettings,
     create_chat_model,
+    get_model_catalog_entry,
     verify_model_supports_function_calling,
 )
 
@@ -155,6 +156,38 @@ def test_model_verification_requires_exact_slug_and_tools(monkeypatch) -> None:
     request = opener.call_args.args[0]
     assert request.full_url.endswith("/models?q=provider%2Fmodel-a")
     assert request.get_header("Authorization") == "Bearer test-secret-value"
+
+
+def test_model_verification_can_require_structured_json_output(monkeypatch):
+    settings = OpenRouterSettings.from_env(valid_env())
+    monkeypatch.setattr(openrouter, "urlopen", Mock(return_value=FakeResponse({"data": [
+        {"id": "provider/model-a", "supported_parameters": ["tools", "response_format"]}
+    ]})))
+    assert "response_format" in verify_model_supports_function_calling(
+        settings, require_structured_output=True
+    )
+
+
+def test_model_catalog_entry_collects_safe_pricing_and_active_provider_metadata(monkeypatch):
+    settings = OpenRouterSettings.from_env(valid_env())
+    opener = Mock(side_effect=[
+        FakeResponse({"data": [{
+            "id": "provider/model-a", "name": "Model A", "context_length": 100000,
+            "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+            "supported_parameters": ["tools", "response_format"],
+        }]}),
+        FakeResponse({"data": {"endpoints": [
+            {"provider_name": "Provider One"}, {"provider_name": "Provider Two"},
+        ]}}),
+    ])
+    monkeypatch.setattr(openrouter, "urlopen", opener)
+    entry = get_model_catalog_entry(settings)
+    assert entry["id"] == "provider/model-a"
+    assert entry["pricing"] == {"prompt": "0.000001", "completion": "0.000002"}
+    assert entry["available_providers"] == ("Provider One", "Provider Two")
+    assert entry["availability_verified"] is True
+    assert "test-secret-value" not in repr(entry)
+    assert opener.call_count == 2
 
 
 @pytest.mark.parametrize(

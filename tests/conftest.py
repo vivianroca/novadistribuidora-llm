@@ -19,6 +19,12 @@ from app.domain.catalog import (
 )
 
 
+@pytest.fixture(autouse=True)
+def isolate_mlflow_autolog_from_local_user_configuration(monkeypatch):
+    """La suite no lee el .env local ni exporta trazas a destinos ajenos a mocks."""
+    monkeypatch.setenv("MLFLOW_OBSERVABILITY_ENABLED", "false")
+
+
 @pytest.fixture
 def catalog() -> Catalog:
     products = {

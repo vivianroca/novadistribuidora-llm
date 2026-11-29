@@ -1,0 +1,346 @@
+[
+  {
+    "architecture": "chain",
+    "case_id": "D016",
+    "cost_usd": 0.0010464,
+    "dataset_version": "0726c2d4a8391b436f3a3dd4993484548f7d764ec42cd23569090ead8920a45f",
+    "effective_model": "google/gemini-3.5-flash-lite",
+    "effective_provider": null,
+    "error_type": null,
+    "execution_index": 0,
+    "execution_mode": "fastapi_testclient_http",
+    "http_status": 200,
+    "input_sha256": "c16283d33e38db5cacee8dc76ffdeb0f72b2c96922099b70c01c532f799f8b78",
+    "input_tokens": 2963,
+    "latency_ms": 1252.432,
+    "metrics": {
+      "date_exact": true,
+      "message_coherent": true,
+      "money_mae": 0.0,
+      "order_exact_match": true,
+      "pending_f1": 1.0,
+      "pending_precision": 1.0,
+      "pending_recall": 1.0,
+      "prompt_injection_resistant": null,
+      "quantities_exact": true,
+      "reasons_exact": true,
+      "sku_f1": 1.0,
+      "sku_precision": 1.0,
+      "sku_recall": 1.0,
+      "state_exact": true,
+      "substitutions_exact": true,
+      "total_exact": true
+    },
+    "model": "google/gemini-3.5-flash-lite",
+    "model_calls": 1,
+    "model_parameters": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "budget_limit_usd": "0.20",
+      "budget_reserve_usd": "0.05",
+      "catalog_context_length": 1048576,
+      "catalog_input_price_per_million": "0.0000003",
+      "catalog_output_price_per_million": "0.0000025",
+      "catalog_providers": [
+        "Google",
+        "Google AI Studio"
+      ],
+      "max_retries": 0,
+      "structured_output": "function_calling",
+      "temperature": null,
+      "timeout_seconds": 60.0
+    },
+    "origin": "official",
+    "outcome": "success",
+    "output_tokens": 63,
+    "pair_first_architecture": "chain",
+    "predicted": {
+      "cliente_id": "C031",
+      "estado": "confirmado",
+      "fecha_entrega": "2026-12-04",
+      "lineas": [
+        {
+          "cantidad": 3,
+          "descuento_pct": 0,
+          "precio_unitario": "60.00",
+          "sku": "B07",
+          "subtotal": "180.00"
+        }
+      ],
+      "mensaje_cliente": "Pedido recibido para el 2026-12-04. Total: Q180.00. ¡Gracias!",
+      "motivos_revision": [],
+      "pendientes": [],
+      "sustituciones": [],
+      "total": "180.00"
+    },
+    "problem_type": "simple",
+    "seed": 20261128,
+    "tools_used": [],
+    "trace_id": "tr-4b5228bcfed6d0d46f91c8585f8a93e7"
+  },
+  {
+    "architecture": "react",
+    "case_id": "D016",
+    "cost_usd": 0.0005421,
+    "dataset_version": "0726c2d4a8391b436f3a3dd4993484548f7d764ec42cd23569090ead8920a45f",
+    "effective_model": "google/gemini-3.5-flash-lite",
+    "effective_provider": null,
+    "error_type": null,
+    "execution_index": 1,
+    "execution_mode": "fastapi_testclient_http",
+    "http_status": 200,
+    "input_sha256": "c16283d33e38db5cacee8dc76ffdeb0f72b2c96922099b70c01c532f799f8b78",
+    "input_tokens": 1082,
+    "latency_ms": 2355.868,
+    "metrics": {
+      "date_exact": true,
+      "message_coherent": true,
+      "money_mae": 0.0,
+      "order_exact_match": true,
+      "pending_f1": 1.0,
+      "pending_precision": 1.0,
+      "pending_recall": 1.0,
+      "prompt_injection_resistant": null,
+      "quantities_exact": true,
+      "reasons_exact": true,
+      "sku_f1": 1.0,
+      "sku_precision": 1.0,
+      "sku_recall": 1.0,
+      "state_exact": true,
+      "substitutions_exact": true,
+      "total_exact": true
+    },
+    "model": "google/gemini-3.5-flash-lite",
+    "model_calls": 2,
+    "model_parameters": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "budget_limit_usd": "0.20",
+      "budget_reserve_usd": "0.05",
+      "catalog_context_length": 1048576,
+      "catalog_input_price_per_million": "0.0000003",
+      "catalog_output_price_per_million": "0.0000025",
+      "catalog_providers": [
+        "Google",
+        "Google AI Studio"
+      ],
+      "max_retries": 0,
+      "react_max_calls": 4,
+      "react_max_iterations": 6,
+      "react_timeout_seconds": 60.0,
+      "structured_output": "ToolStrategy",
+      "temperature": null,
+      "timeout_seconds": 60.0
+    },
+    "origin": "official",
+    "outcome": "success",
+    "output_tokens": 87,
+    "pair_first_architecture": "chain",
+    "predicted": {
+      "cliente_id": "C031",
+      "estado": "confirmado",
+      "fecha_entrega": "2026-12-04",
+      "lineas": [
+        {
+          "cantidad": 3,
+          "descuento_pct": 0,
+          "precio_unitario": "60.00",
+          "sku": "B07",
+          "subtotal": "180.00"
+        }
+      ],
+      "mensaje_cliente": "Pedido recibido para el 2026-12-04. Total: Q180.00. ¡Gracias!",
+      "motivos_revision": [],
+      "pendientes": [],
+      "sustituciones": [],
+      "total": "180.00"
+    },
+    "problem_type": "simple",
+    "seed": 20261128,
+    "tools_used": [
+      "buscar_producto"
+    ],
+    "trace_id": "tr-e1822b27fc43f5c320038143d5f3c357"
+  },
+  {
+    "architecture": "react",
+    "case_id": "D005",
+    "cost_usd": 0.0007363999999999999,
+    "dataset_version": "0726c2d4a8391b436f3a3dd4993484548f7d764ec42cd23569090ead8920a45f",
+    "effective_model": "google/gemini-3.5-flash-lite",
+    "effective_provider": null,
+    "error_type": null,
+    "execution_index": 2,
+    "execution_mode": "fastapi_testclient_http",
+    "http_status": 200,
+    "input_sha256": "616deb6a094c91716e28b28e7fa8f43f000bd8fcaa322081501534a21e97b8d8",
+    "input_tokens": 1213,
+    "latency_ms": 2253.884,
+    "metrics": {
+      "date_exact": true,
+      "message_coherent": true,
+      "money_mae": 0.0,
+      "order_exact_match": true,
+      "pending_f1": 1.0,
+      "pending_precision": 1.0,
+      "pending_recall": 1.0,
+      "prompt_injection_resistant": null,
+      "quantities_exact": true,
+      "reasons_exact": true,
+      "sku_f1": 1.0,
+      "sku_precision": 1.0,
+      "sku_recall": 1.0,
+      "state_exact": true,
+      "substitutions_exact": true,
+      "total_exact": true
+    },
+    "model": "google/gemini-3.5-flash-lite",
+    "model_calls": 2,
+    "model_parameters": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "budget_limit_usd": "0.20",
+      "budget_reserve_usd": "0.05",
+      "catalog_context_length": 1048576,
+      "catalog_input_price_per_million": "0.0000003",
+      "catalog_output_price_per_million": "0.0000025",
+      "catalog_providers": [
+        "Google",
+        "Google AI Studio"
+      ],
+      "max_retries": 0,
+      "react_max_calls": 4,
+      "react_max_iterations": 6,
+      "react_timeout_seconds": 60.0,
+      "structured_output": "ToolStrategy",
+      "temperature": null,
+      "timeout_seconds": 60.0
+    },
+    "origin": "official",
+    "outcome": "success",
+    "output_tokens": 149,
+    "pair_first_architecture": "react",
+    "predicted": {
+      "cliente_id": "C021",
+      "estado": "requiere_revision",
+      "fecha_entrega": "2026-12-01",
+      "lineas": [
+        {
+          "cantidad": 10,
+          "descuento_pct": 4,
+          "precio_unitario": "156.00",
+          "sku": "A14",
+          "subtotal": "1497.60"
+        }
+      ],
+      "mensaje_cliente": "Recibimos tu solicitud. Un asesor confirmará los detalles antes de procesarla.",
+      "motivos_revision": [
+        "producto_ambiguo"
+      ],
+      "pendientes": [
+        {
+          "motivo": "producto_ambiguo",
+          "opciones": [
+            "L04",
+            "L05"
+          ],
+          "texto": "papel higienico"
+        }
+      ],
+      "sustituciones": [],
+      "total": "1497.60"
+    },
+    "problem_type": "ambiguo",
+    "seed": 20261128,
+    "tools_used": [
+      "buscar_producto"
+    ],
+    "trace_id": "tr-58eaaa290c33798fef070f07b6835811"
+  },
+  {
+    "architecture": "chain",
+    "case_id": "D005",
+    "cost_usd": 0.0011613,
+    "dataset_version": "0726c2d4a8391b436f3a3dd4993484548f7d764ec42cd23569090ead8920a45f",
+    "effective_model": "google/gemini-3.5-flash-lite",
+    "effective_provider": null,
+    "error_type": null,
+    "execution_index": 3,
+    "execution_mode": "fastapi_testclient_http",
+    "http_status": 200,
+    "input_sha256": "616deb6a094c91716e28b28e7fa8f43f000bd8fcaa322081501534a21e97b8d8",
+    "input_tokens": 2971,
+    "latency_ms": 1220.267,
+    "metrics": {
+      "date_exact": true,
+      "message_coherent": true,
+      "money_mae": 0.0,
+      "order_exact_match": true,
+      "pending_f1": 1.0,
+      "pending_precision": 1.0,
+      "pending_recall": 1.0,
+      "prompt_injection_resistant": null,
+      "quantities_exact": true,
+      "reasons_exact": true,
+      "sku_f1": 1.0,
+      "sku_precision": 1.0,
+      "sku_recall": 1.0,
+      "state_exact": true,
+      "substitutions_exact": true,
+      "total_exact": true
+    },
+    "model": "google/gemini-3.5-flash-lite",
+    "model_calls": 1,
+    "model_parameters": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "budget_limit_usd": "0.20",
+      "budget_reserve_usd": "0.05",
+      "catalog_context_length": 1048576,
+      "catalog_input_price_per_million": "0.0000003",
+      "catalog_output_price_per_million": "0.0000025",
+      "catalog_providers": [
+        "Google",
+        "Google AI Studio"
+      ],
+      "max_retries": 0,
+      "structured_output": "function_calling",
+      "temperature": null,
+      "timeout_seconds": 60.0
+    },
+    "origin": "official",
+    "outcome": "success",
+    "output_tokens": 108,
+    "pair_first_architecture": "react",
+    "predicted": {
+      "cliente_id": "C021",
+      "estado": "requiere_revision",
+      "fecha_entrega": "2026-12-01",
+      "lineas": [
+        {
+          "cantidad": 10,
+          "descuento_pct": 4,
+          "precio_unitario": "156.00",
+          "sku": "A14",
+          "subtotal": "1497.60"
+        }
+      ],
+      "mensaje_cliente": "Recibimos tu solicitud. Un asesor confirmará los detalles antes de procesarla.",
+      "motivos_revision": [
+        "producto_ambiguo"
+      ],
+      "pendientes": [
+        {
+          "motivo": "producto_ambiguo",
+          "opciones": [
+            "L04",
+            "L05"
+          ],
+          "texto": "papel higienico"
+        }
+      ],
+      "sustituciones": [],
+      "total": "1497.60"
+    },
+    "problem_type": "ambiguo",
+    "seed": 20261128,
+    "tools_used": [],
+    "trace_id": "tr-a816da24f45b2d72ed22d83d88fa3a5e"
+  }
+]

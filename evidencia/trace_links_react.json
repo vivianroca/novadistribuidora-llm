@@ -1,0 +1,18 @@
+{
+  "run_id": "141c2bb9184a4fd6a3953d3fbf19f524",
+  "trace_ids": [
+    "tr-1fc62d91964b302e7f53db165de52aad",
+    "tr-2bf92d41299e5a8792297e7cd07a30f7",
+    "tr-601ec5ccfd87515c12a45963b068f81d",
+    "tr-62bcc6e7304634c6bd85b68869264d4a",
+    "tr-7256a5af21aac546e7bd37d531180b9d",
+    "tr-8ae575630583009595e79b2d4b6b2f3d",
+    "tr-8b185408eb85dc133c774ad8fd719106",
+    "tr-a77ab66e5c484ed6d5cc7e0318e933fd",
+    "tr-bb2ce2a079d002f436f233748cc80074",
+    "tr-ca6b384edff76d0e38e60aa83008c109",
+    "tr-e3a5d7f78d2a0dc71302ecb9e8b5aba0",
+    "tr-f0dd71ffb7964c65dd52ae94e702dec4"
+  ],
+  "note": "Tokens, costo y llamadas se conservan en la traza root; no duplicados como m\u00e9tricas MLflow."
+}
