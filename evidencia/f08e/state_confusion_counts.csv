@@ -1,0 +1,13 @@
+config,expected_state,predicted_confirmado,predicted_requiere_revision,predicted_fuera_de_alcance
+E01,confirmado,75,3,0
+E01,requiere_revision,0,36,0
+E01,fuera_de_alcance,0,0,6
+E02,confirmado,73,5,0
+E02,requiere_revision,0,36,0
+E02,fuera_de_alcance,0,0,6
+E03,confirmado,76,1,0
+E03,requiere_revision,1,35,0
+E03,fuera_de_alcance,0,0,6
+E04,confirmado,66,10,0
+E04,requiere_revision,0,34,0
+E04,fuera_de_alcance,0,0,6

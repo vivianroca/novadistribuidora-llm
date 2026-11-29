@@ -1,0 +1,6 @@
+case_id,origin,config,http_status,error_type,trace_id
+E013,own,E04,503,HTTP_503,tr-fbba7e7c26e3f20791b535849179966e
+D021,official,E04,503,HTTP_503,tr-81891d50cadb70809e77a4465589a6ff
+D036,official,E04,503,HTTP_503,tr-6664d2b50c7799d22b89ab17cd7fc538
+D004,official,E04,502,HTTP_502,tr-e9a7153806957b62243a23a6c76c4f6e
+E010,own,E03,502,HTTP_502,tr-74e48e8df4a6f4fbf14d871c571c19bc

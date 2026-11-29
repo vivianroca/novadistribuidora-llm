@@ -1,0 +1,4 @@
+config,http_status,error_type,count
+E03,502,HTTP_502,1
+E04,502,HTTP_502,1
+E04,503,HTTP_503,3

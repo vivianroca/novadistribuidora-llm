@@ -1,0 +1,30 @@
+{
+  "case_count": 12,
+  "errors": 0,
+  "execution_count": 24,
+  "experiment_ids": [
+    "5"
+  ],
+  "linked_traces": {
+    "chain": 12,
+    "react": 12
+  },
+  "missing_root_metrics": [],
+  "model_span_mismatches": [],
+  "root_metric_checks": 96,
+  "root_metric_mismatches": [],
+  "run_ids": {
+    "chain": "6851085937aa40f29b7b1d2cc6d318d7",
+    "react": "141c2bb9184a4fd6a3953d3fbf19f524"
+  },
+  "tool_sets": {
+    "chain": [],
+    "react": [
+      "buscar_producto",
+      "consultar_historial"
+    ]
+  },
+  "trace_count": 24,
+  "trace_count_unique": 24,
+  "verification_passed": true
+}

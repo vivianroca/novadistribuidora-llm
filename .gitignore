@@ -1,0 +1,29 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Official and local datasets
+/datos/
+/ejemplos/mensajes_dev.jsonl
+/referencias/
+/politicas.md
+/catalogo_problemas.md
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local tooling and operating system files
+.DS_Store
+.coverage
+htmlcov/
+dist/
+build/
+/mlflow.db

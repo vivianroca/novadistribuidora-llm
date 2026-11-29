@@ -1,0 +1,120 @@
+{
+  "branch": "dev",
+  "checkpoint_archive": "evidencia/checkpoints/f08d2_preflight.tar.gz",
+  "checkpoint_archive_sha256": "c8a5b1149b130dd77612e39a7ace2a8498b8511eeddb9bdee8f489fc603fba5a",
+  "code_config_sha256": "3de4a6417d480cbf45c13fc48a442920359475ada24291ea847368458897d88c",
+  "code_file_hashes": {
+    ".env.example": "1f0102b356a80f019006417a9658eb51b9ebfa010e4b34e699650bef8b043e32",
+    "AGENTS.md": "f765b1a55979a8fe906d5b1944a2b80ae80e465fb139c77aea5896d089b4c756",
+    "DECISIONES.md": "1a14c4e8ed56bb420c51c8a6c1537cf59e16e9b8ae917d587fa48f416f21f2f2",
+    "Dockerfile": "7ecfa64684bd33980667686deedf3f9f1f1fbad69269e9f07dc3adf42d6933e9",
+    "PLAN.md": "fa24fd3d1b97f3fbe89063b5bc662c620591b22bf32852a54e70f5e82c74b9f8",
+    "REQUERIMIENTOS.md": "06f22365b72cfb4f4bc4a6afb1f01502368f92447b83920130b588b2608736d7",
+    "app/__init__.py": "1ea64b8aa2731416f7fc63db57a438d3dc108fc721e49205749647e4c797368c",
+    "app/domain/__init__.py": "6d30d766bde588ad1b9a8611cc5ddc1ae60d3043ade84a2e8bd224fe1a58e1bf",
+    "app/domain/catalog.py": "a4500fce164e5aaab036bdd4114ccfcf996534b05c15c5f022350785331ddf50",
+    "app/domain/engine.py": "5226b12a1b2786da415ae03d116bd1652678b794bb2e9bb5a1ec20f17fe3b43c",
+    "app/domain/models.py": "bef50dc425ed2a05690aa19c552d1ca1df98f3138fbf55082c33a235e6de6832",
+    "app/llm/__init__.py": "f9eecfc65387dfe001d825dcdba95eb8faf07da5728075651e17f4a5589abb24",
+    "app/llm/extractor.py": "96813f2dc3e5df0d2e1dd8bcc6a1e82953a8e12692612bf7da64c49eccaf4e6e",
+    "app/llm/openrouter.py": "0cbb49d87327cb76a95ee544e0adb5410c1e5dad62aa54145eca92b83289dbf1",
+    "app/llm/react_extractor.py": "2efe98eb0bb98448bc8fa106fd28cef175bc7a2d0c65d0128c19a324e0bad4d3",
+    "app/llm/tools.py": "0b7f6e62f1d2ea6571892e2544631f48f1bb9a52d6f6109499f5c1d45653efb3",
+    "app/main.py": "36e419ef9679e1883f2862bff7a55b6f922922b87ec2bd3dd5428dc9a381b3eb",
+    "app/observability.py": "d79604057938f6b69b00c1d3efbcb7c302a424a53f2bd56101a6eac09b1f4cfb",
+    "app/services/__init__.py": "c1a2e85ecbd773dcdfe845fe8cd497e4c19575b177fd081a99ba1af9e17b4012",
+    "app/services/order_service.py": "af7d9708b743da9e76c09672ef4a11c87580e5e1bbf96bbcc8fec474a2941ee8",
+    "docker-compose.yml": "1005aa884420a3b7a6b80ba42ced4be047df4e37e7044d0b2676593226371433",
+    "evaluacion/DISENO_EXPERIMENTAL.md": "688bb9b45d525de4f5f3d6d4b8e256f5f423a5a410b7f0497c939a7f7f14533b",
+    "evaluacion/evaluator.py": "70746277f2e723d3bf0487857b4f695ff4540a73a30df03f2aec117cbf361de8",
+    "pyproject.toml": "d30a4af4e99cd90ec9c5a5b228c1f8224dc086136a50e8b4d4dbd1b5ee645cd9",
+    "tests/conftest.py": "4c3945af0f6a7de9f3d69241f0d863db5773a6bdae2ed19ddd3d7391724c9f16",
+    "tests/test_api.py": "0a8f059d3b85994816d55291e44d02f02dff0ca6f2eabd940645fd42f5c89392",
+    "tests/test_catalog.py": "8a3981fc162d62e3ddfe0631607857426d3e3fc1d5d2e1d10b6ed5b9f77ff777",
+    "tests/test_engine.py": "87f0b13090aedb48ee4a3c84e5bda4e174cf7b6178d6cbfa66f4a2d98c486b55",
+    "tests/test_evaluator.py": "089596ab1615dbb06ec75f4d823caee16c8fbe75ff46f9f8b4288bb7a44c5e76",
+    "tests/test_extractor.py": "4f9a49c17933d947d039a783673dd68f814fa82c07cc7d06f3191b97bacc23de",
+    "tests/test_models.py": "c1f323f0f9f74ecd191f736726a18fe11a38a472cc70b6ebf7af0c751f7121a2",
+    "tests/test_observability.py": "b63e7b561e9de95e55c33387bbb0f14bb5d056bdc464f71139d2fcec9277cccb",
+    "tests/test_openrouter.py": "abbf661b3bd61e193380399c7d777d37406c3b3ab87d21f5f98ff4e528094ea7",
+    "tests/test_order_service.py": "169e586a98a2b560a097cc0f3aaa4a1b2a884de9465a29225347d38d012b4461",
+    "tests/test_react_extractor.py": "e6a44051413348d083ff2959e81b604dc07f06c3bd2a224c1e5840515308e1cf",
+    "tests/test_tools.py": "2062af5e4409f624b6e4a58478ae59a60b5e5ae1936f9791d6334262d446f73e"
+  },
+  "dataset_sha256": {
+    "catalogo_problemas.md": "d5e0128d530864d114b2d0665a1d94209b35640bfa6f343055da087370549940",
+    "datos/clientes.parquet": "0f7acb71d875fecca2b8fc7379ebffb85895d7ca0b9c5d4f3ffc2ce7e0c7c4d6",
+    "datos/historial_pedidos.parquet": "d7a3db589e7ab6d0151df97ffef838779908f664c25db5acd18540fe6063b402",
+    "datos/precios_escala.parquet": "8262682fb127434467c9c80daf34b7266dbfc1967b5a65a9043c0229f6227c10",
+    "datos/productos.parquet": "08aa4d74b8528655e3fca2708b0cbdafaac2117669e2a6510743f7c5ead1f96e",
+    "datos/sinonimos.parquet": "94dfc743d03f974d526deb78b7a60080685bc38ae09aab9591f39f3a6c1565a5",
+    "ejemplos/mensajes_dev.jsonl": "0726c2d4a8391b436f3a3dd4993484548f7d764ec42cd23569090ead8920a45f",
+    "evaluacion/casos_propios.jsonl": "1d2467d1d3a0d11b6f07454655a050aa40695359c39449e09686140995a8d1e5",
+    "politicas.md": "49fcc9b429c67033849be10a781d53ba12f64ff46bcb6528e17311980bcbd32e"
+  },
+  "git_head": "6e4f14e6b9c29fb54f97fb8b0915b6cf4e5bf0d2",
+  "official_or_secret_inputs_in_archive": false,
+  "preflight": {
+    "account_credit_remaining_usd": 9.968799894,
+    "api_health": "ok",
+    "both_models_available_and_compatible": true,
+    "env_ignored": true,
+    "env_tracked": false,
+    "mlflow_health": "ok",
+    "openrouter_key_limit_remaining_usd": 4.968799894,
+    "requested_budget_usd": 3.0,
+    "tracked_official_input_files": 0,
+    "tracked_secret_patterns": 0
+  },
+  "pytest": {
+    "failed": 0,
+    "passed": 154,
+    "skipped": 2
+  },
+  "safe_run_config": {
+    "api_base_url": "http://127.0.0.1:8000",
+    "base_url": "https://openrouter.ai/api/v1",
+    "budget_reserve_per_request_usd": 0.02,
+    "budget_usd": 3.0,
+    "configuration_ids": {
+      "E01": [
+        "deepseek/deepseek-v4.1-flash",
+        "chain"
+      ],
+      "E02": [
+        "deepseek/deepseek-v4.1-flash",
+        "react"
+      ],
+      "E03": [
+        "google/gemini-3.5-flash-lite",
+        "chain"
+      ],
+      "E04": [
+        "google/gemini-3.5-flash-lite",
+        "react"
+      ]
+    },
+    "dataset": "official+own",
+    "dataset_counts": {
+      "official": 84,
+      "own": 36
+    },
+    "execution_mode": "fastapi_testclient_http",
+    "max_retries": 0,
+    "mlflow_experiment": "novadistribuidora-f08-factorial",
+    "mlflow_tracking_uri": "http://localhost:5001",
+    "models": [
+      "deepseek/deepseek-v4.1-flash",
+      "google/gemini-3.5-flash-lite"
+    ],
+    "react_max_calls": 4,
+    "react_max_iterations": 6,
+    "react_timeout_seconds": 60.0,
+    "run_label": "F08-D2-formal",
+    "seed": 20261128,
+    "temperature": null,
+    "timeout_seconds": 60.0
+  },
+  "safe_run_config_sha256": "8eb5573ba4b90ac7f7b128b6139a5a662bf678307ba769e29161290ae0fed2e8",
+  "secret_values_read_or_written": false
+}

@@ -1,0 +1,33 @@
+{
+  "reproduction": "F07-C",
+  "model": "RunnableLambda local",
+  "provider_calls": 0,
+  "experiment_initialized_before_stop": true,
+  "down_request": {
+    "elapsed_ms": 18.551,
+    "health_http_status": 200,
+    "health_state": "degradado",
+    "http_status": 200,
+    "order_state": "confirmado",
+    "sku": "B07",
+    "trace_id": "tr-58068ab157c9f67779abcd98bfff81a5"
+  },
+  "server_stopped_for_test": true,
+  "restored": true,
+  "recovered_request": {
+    "elapsed_ms": 85.357,
+    "health_http_status": 200,
+    "health_state": "ok",
+    "http_status": 200,
+    "order_state": "confirmado",
+    "sku": "B07",
+    "trace_id": "tr-0db185cc86a9e94828e2fada3a8ba52c",
+    "trace_persisted": true,
+    "span_names": [
+      "order_interpretation_request",
+      "RunnableLambda",
+      "deterministic_order_engine"
+    ]
+  },
+  "health_after_restore": true
+}

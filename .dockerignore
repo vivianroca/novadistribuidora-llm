@@ -1,0 +1,25 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+
+# Official and local datasets
+datos/
+ejemplos/mensajes_dev.jsonl
+referencias/
+politicas.md
+catalogo_problemas.md
+
+# Local MLflow metadata may contain traces and must not enter the build context.
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Repository and generated files
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

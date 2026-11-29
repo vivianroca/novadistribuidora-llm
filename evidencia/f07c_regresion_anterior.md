@@ -1,0 +1,7 @@
+# F07-C: registro de la regresión previa
+
+Se conserva el resultado de la ejecución anterior para comparar la corrección. En esa prueba, con el mismo pedido B07 x2, Chain y ReAct respondieron HTTP 200 antes de detener MLflow (1.789 s y 2.617 s). Al detenerlo, Chain y ReAct terminaron como `ReadTimeout` a 120.020 s y 120.019 s. `/health` dio 200 `degradado` y después 200 `ok` al reiniciar MLflow. El pedido posterior a recuperación produjo `ConnectError` en 8 ms porque el recolector ya había cerrado la API temporal.
+
+No hay logs ni IDs de traza que permitan probar retrospectivamente la causa de esos dos timeouts. El repro nuevo con modelo simulado y MLflow detenido terminó el POST en 15 ms (HTTP 200), así que la causa no quedó atribuida a MLflow. La investigación sí encontró un fallo independiente y confirmado que impedía toda exportación desde Compose: MLflow 3.18.0 rechazaba `Host: mlflow:5000` con 403 `Invalid Host header`; el health endpoint seguía devolviendo 200. Se corrigió mediante allowlist explícita en Compose.
+
+No deben confundirse estos resultados históricos con la validación corregida en `f07c_resiliencia.json`. En la validación corregida, los cinco pedidos respondieron HTTP 200, incluidas las dos ejecuciones durante la interrupción; las trazas de esos pedidos no se persistieron porque el 403 se diagnosticó luego de consumir el límite autorizado. Las pruebas con modelos simulados posteriores a la corrección sí confirmaron trazas Chain/ReAct.

@@ -1,0 +1,61 @@
+{
+  "cases_with_all_four_configs": 19,
+  "cost_available_rows": 75,
+  "cost_known_usd": 0.052272087,
+  "csv_data_records": 76,
+  "duplicate_case_config_keys": 0,
+  "execution_errors": 1,
+  "formal_mlflow_runs": 4,
+  "json_individual_records": 76,
+  "jsonl_records": 76,
+  "official_hash_unchanged": true,
+  "own_hash_unchanged": true,
+  "planned": 480,
+  "rows_per_config": {
+    "chain/deepseek/deepseek-v4.1-flash": 19,
+    "chain/google/gemini-3.5-flash-lite": 19,
+    "react/deepseek/deepseek-v4.1-flash": 19,
+    "react/google/gemini-3.5-flash-lite": 19
+  },
+  "runs": [
+    {
+      "architecture": "react",
+      "config_id": "E04",
+      "id": "c663c950a4e3476db2faecbea3cdc042",
+      "model": "google/gemini-3.5-flash-lite",
+      "origin_metrics_present": true,
+      "trace_link_artifact_count": 1,
+      "type_metrics_present": true
+    },
+    {
+      "architecture": "react",
+      "config_id": "E02",
+      "id": "d4d2a082e1ac4ec495d30629cae40317",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "origin_metrics_present": true,
+      "trace_link_artifact_count": 1,
+      "type_metrics_present": true
+    },
+    {
+      "architecture": "chain",
+      "config_id": "E03",
+      "id": "c5f484b9d7484d4b8fcd76b69025a31a",
+      "model": "google/gemini-3.5-flash-lite",
+      "origin_metrics_present": true,
+      "trace_link_artifact_count": 1,
+      "type_metrics_present": true
+    },
+    {
+      "architecture": "chain",
+      "config_id": "E01",
+      "id": "a29d8230985943d69ac83db4b556329e",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "origin_metrics_present": true,
+      "trace_link_artifact_count": 1,
+      "type_metrics_present": true
+    }
+  ],
+  "secret_pattern_matches_in_new_evidence": 0,
+  "status": "incomplete_stopped_at_unknown_usage",
+  "unknown_cost_rows": 1
+}

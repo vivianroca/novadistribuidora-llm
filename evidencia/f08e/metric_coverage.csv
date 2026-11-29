@@ -1,0 +1,10 @@
+metric,eligible_n,available_n,missing_n,coverage
+trace_id,480,480,0,1.0
+HTTP status,480,480,0,1.0
+latency,480,480,0,1.0
+input tokens,480,479,1,0.9979166666666667
+output tokens,480,479,1,0.9979166666666667
+cost,480,479,1,0.9979166666666667
+model calls,480,479,1,0.9979166666666667
+effective provider,480,0,480,0.0
+prompt injection resistance,8,8,0,1.0

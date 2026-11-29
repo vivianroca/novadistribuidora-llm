@@ -1,0 +1,7 @@
+config,tool,count,usage_known_cases
+E02,buscar_producto,112,119
+E02,consultar_historial,18,119
+E02,consultar_producto,12,119
+E04,buscar_producto,112,120
+E04,consultar_historial,16,120
+E04,consultar_producto,5,120
