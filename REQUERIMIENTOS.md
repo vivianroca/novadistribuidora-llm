@@ -24,7 +24,7 @@ Todos pendientes de implementación. O = obligatorio por enunciado/políticas; P
 | R19 | O | Interpretación **(parcial: F05/F08; ver `DECISIONES.md` D08–D10)** | Casos reales simple, ambiguo, conversión, correcciones, habitual e inyección comprobados; la corrección ambigua conserva opciones. Falta evaluación formal amplia, audio y comparación reproducible de modelos en F08. |
 | R20 | O | POST API | Puerto 8000, ruta y campos exactos, 200 contrato completo. |
 | R21 | O | Validación HTTP | 404 cliente inexistente, 422 campos faltantes/lista vacía/fecha inválida. |
-| R22 | O | Tests sin LLM **(parcial: F04/F05-C)** | 89 pruebas pasan, incluidas integración con mocks; contrato HTTP queda para F06. |
+| R22 | O | Tests sin LLM **(parcial: F04/F05-C/F05-D2/F05-D3/F05-D4)** | 111 pruebas pasan, incluidas selección de arquitectura, búsqueda ambigua y ciclo ReAct con herramientas locales reales; contrato HTTP queda para F06. |
 | R23 | O | MLflow tracing | Trazas por solicitud, spans de modelo y negocio; medir tiempo y tokens/costo si disponible. |
 | R24 | O | Resiliencia y health | 200 ok/degradado con motivo; caída MLflow no impide respuesta; prueba de interrupción. |
 | R25 | O | Docker Compose | API y MLflow levantan con docker compose up según README. |
@@ -37,3 +37,6 @@ Todos pendientes de implementación. O = obligatorio por enunciado/políticas; P
 | R32 | O | Entrega | Repositorio accesible, tag entrega-lab3; PR dev→main como control propuesto; entregar enlace. |
 | R33 | P | Diseño ReAct y compatibilidad **(F05-D1 completado; ver `DECISIONES.md` D11)** | Analizar dependencias instaladas, APIs de LangChain 1.x (`create_agent`, `ToolStrategy`, `@tool`) y definir una alternativa acotada que reutilice el contrato de extracción y el motor determinista; sin cambiar el baseline Chain. |
 | R34 | O | Comparación Chain vs ReAct en F08 | Evaluar ambas arquitecturas con el mismo modelo, datos/casos y métricas; registrar calidad, latencia, tokens y costo de forma reproducible. ReAct deberá estar implementado y probado antes de comparar. |
+| R35 | O | Herramientas locales tipadas F05-D2 **(implementado y verificado)** | `@tool` de solo lectura para buscar producto conservando ambigüedad, consultar SKU e historial del cliente fijado por la aplicación; salida estructurada, sin exponer datos comerciales ni permitir escritura. 6 pruebas específicas y suite completa (95) aprobadas. Ver `DECISIONES.md` D13. |
+| R36 | O | Agente ReAct con salida tipada F05-D3 **(implementación y pruebas locales completadas)** | `create_agent` 1.x con `ToolStrategy(InterpretedOrder)`, herramientas locales y límites configurables; compatible con interfaz Chain, errores controlados y pruebas simuladas del ciclo. No declara validación de proveedor real ni reemplazo de Chain. Ver `DECISIONES.md` D14. |
+| R37 | O | Selección e integración Chain/ReAct F05-D4 **(completado; ver `DECISIONES.md` D15–D17)** | `APP_ARCHITECTURE=chain|react`, Chain predeterminado, contrato y motor compartidos; suite 111 aprobada. Chain y ReAct conformes en los cuatro casos reales simples, ambiguos, habitual e inyección. La comparación estadística y selección continúan en F08/R34. |

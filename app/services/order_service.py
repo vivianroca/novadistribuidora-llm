@@ -5,7 +5,10 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
+import os
+from typing import Literal
 
+from dotenv import load_dotenv
 from langchain_core.language_models import BaseChatModel
 
 from app.domain.catalog import Catalog, normalize_reference
@@ -13,10 +16,19 @@ from app.domain.engine import process_order, resolve_product
 from app.domain.models import InterpretedOrder, OperationKind, OrderResponse
 from app.llm.extractor import ExtractionUsage, OrderExtractor, create_order_extractor
 from app.llm.openrouter import OpenRouterSettings, create_chat_model
+from app.llm.react_extractor import (
+    ReActOrderExtractor,
+    ReActSettings,
+    create_react_order_extractor,
+)
 
 
 class ServiceOutputError(TypeError):
     """El extractor no respetó el contrato tipado de interpretación."""
+
+
+class ArchitectureConfigurationError(ValueError):
+    """La arquitectura de extracción no es `chain` ni `react`."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,14 +36,27 @@ class OrderServiceResult:
     interpreted_order: InterpretedOrder
     order: OrderResponse
     usage: ExtractionUsage
+    model_calls: int = 1
+    tools_used: tuple[str, ...] = ()
 
 
 class OrderService:
     """La capa de aplicación pasa solo la interpretación neutral al motor."""
 
-    def __init__(self, catalog: Catalog, extractor: OrderExtractor) -> None:
+    def __init__(
+        self,
+        catalog: Catalog,
+        extractor: OrderExtractor | ReActOrderExtractor | None,
+        *,
+        architecture: Literal["chain", "react"] = "chain",
+        model: BaseChatModel | None = None,
+        react_settings: ReActSettings | None = None,
+    ) -> None:
         self._catalog = catalog
         self._extractor = extractor
+        self._architecture = architecture
+        self._model = model
+        self._react_settings = react_settings
 
     def process(
         self, messages: Sequence[str], customer_id: str, received_at: datetime
@@ -41,7 +66,20 @@ class OrderService:
     def process_with_usage(
         self, messages: Sequence[str], customer_id: str, received_at: datetime
     ) -> OrderServiceResult:
-        extraction = self._extractor.extract_with_usage(messages)
+        extractor = self._extractor
+        if self._architecture == "react":
+            if self._model is None:
+                raise ServiceOutputError("Falta el modelo configurado para la arquitectura ReAct")
+            extractor = create_react_order_extractor(
+                self._catalog,
+                customer_id,
+                model=self._model,
+                react_settings=self._react_settings,
+            )
+        if extractor is None:
+            raise ServiceOutputError("No hay extractor configurado para la arquitectura seleccionada")
+
+        extraction = extractor.extract_with_usage(messages)
         if not isinstance(extraction.interpreted_order, InterpretedOrder):
             raise ServiceOutputError("El extractor no devolvió una interpretación tipada")
         interpreted = _inherit_correction_candidate(extraction.interpreted_order, self._catalog)
@@ -55,6 +93,8 @@ class OrderService:
             interpreted_order=interpreted,
             order=order,
             usage=extraction.usage,
+            model_calls=getattr(extraction, "model_calls", 1),
+            tools_used=getattr(extraction, "tools_used", ()),
         )
 
 
@@ -123,7 +163,31 @@ def create_order_service(
     *,
     model: BaseChatModel | None = None,
     settings: OpenRouterSettings | None = None,
+    architecture: str | None = None,
+    react_settings: ReActSettings | None = None,
 ) -> OrderService:
-    """Construye el servicio desde el modelo configurado, sin solicitudes de red."""
+    """Selecciona Chain (default) o ReAct desde argumento/entorno, sin llamada de red."""
+    if architecture is None:
+        load_dotenv(override=False)
+        architecture = os.environ.get("APP_ARCHITECTURE", "chain").strip().lower()
+    if architecture not in {"chain", "react"}:
+        raise ArchitectureConfigurationError("APP_ARCHITECTURE debe ser `chain` o `react`")
+
     configured_model = model if model is not None else create_chat_model(settings)
-    return OrderService(catalog, create_order_extractor(configured_model, catalog))
+    if architecture == "chain":
+        extractor = create_order_extractor(configured_model, catalog)
+        return OrderService(
+            catalog,
+            extractor,
+            architecture="chain",
+            model=configured_model,
+            react_settings=react_settings,
+        )
+    selected_react_settings = react_settings or ReActSettings.from_env()
+    return OrderService(
+        catalog,
+        None,
+        architecture="react",
+        model=configured_model,
+        react_settings=selected_react_settings,
+    )

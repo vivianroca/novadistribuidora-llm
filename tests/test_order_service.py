@@ -18,7 +18,13 @@ from app.domain.models import (
     RequestedUnit,
 )
 from app.llm.extractor import ExtractionUsage, InvalidStructuredOutputError
-from app.services.order_service import OrderService, ServiceOutputError, create_order_service
+from app.services.order_service import (
+    ArchitectureConfigurationError,
+    OrderService,
+    ServiceOutputError,
+    create_order_service,
+)
+from app.llm.react_extractor import ReActSettings
 
 
 RECEIVED = datetime(2026, 11, 30, 13, 59)
@@ -254,6 +260,86 @@ def test_service_uses_openrouter_factory_and_extractor(catalog):
     )
     service = create_order_service(catalog, model=offline_model)
     assert isinstance(service, OrderService)
+
+
+def test_architecture_selection_defaults_to_chain(catalog, monkeypatch):
+    import app.services.order_service as service_module
+
+    monkeypatch.delenv("APP_ARCHITECTURE", raising=False)
+    monkeypatch.setattr(service_module, "load_dotenv", lambda **kwargs: None)
+    model = ChatOpenAI(
+        model="provider/offline-test-model",
+        api_key="test-only-not-a-credential",
+        base_url="https://openrouter.ai/api/v1",
+    )
+    extractor = extractor_for(InterpretedOrder(es_pedido=False))
+    monkeypatch.setattr(service_module, "create_order_extractor", lambda *args: extractor)
+
+    service = create_order_service(catalog, model=model)
+
+    assert service._architecture == "chain"
+    assert service._extractor is extractor
+
+
+def test_architecture_selection_reads_react_from_environment(catalog, monkeypatch):
+    import app.services.order_service as service_module
+
+    monkeypatch.setenv("APP_ARCHITECTURE", "react")
+    monkeypatch.setattr(service_module, "load_dotenv", lambda **kwargs: None)
+    model = ChatOpenAI(
+        model="provider/offline-test-model",
+        api_key="test-only-not-a-credential",
+        base_url="https://openrouter.ai/api/v1",
+    )
+
+    service = create_order_service(catalog, model=model)
+
+    assert service._architecture == "react"
+    assert service._extractor is None
+    assert service._model is model
+
+
+def test_architecture_selection_rejects_unknown_value(catalog):
+    with pytest.raises(ArchitectureConfigurationError):
+        create_order_service(catalog, model=Mock(), architecture="agents")
+
+
+def test_react_service_binds_customer_and_runs_deterministic_engine(catalog, monkeypatch):
+    import app.services.order_service as service_module
+
+    monkeypatch.setattr(service_module, "load_dotenv", lambda **kwargs: None)
+    interpreted = InterpretedOrder(
+        es_pedido=True,
+        operaciones=(ProductOperation(
+            tipo=OperationKind.ADD,
+            texto="jugo",
+            candidatos_sku=("P-B", "P-C"),
+            cantidad=2,
+        ),),
+    )
+    react_extractor = Mock()
+    react_extractor.extract_with_usage.return_value = SimpleNamespace(
+        interpreted_order=interpreted,
+        usage=ExtractionUsage(input_tokens=20, output_tokens=10, cost=0.001),
+        model_calls=2,
+        tools_used=("buscar_producto",),
+    )
+    factory = Mock(return_value=react_extractor)
+    monkeypatch.setattr(service_module, "create_react_order_extractor", factory)
+    model = Mock()
+    limits = ReActSettings(max_model_calls=3)
+    service = create_order_service(
+        catalog, model=model, architecture="react", react_settings=limits
+    )
+
+    result = service.process_with_usage(("Quiero 2 cajas de jugo",), "C1", RECEIVED)
+
+    factory.assert_called_once_with(catalog, "C1", model=model, react_settings=limits)
+    assert result.order.estado is OrderStatus.NEEDS_REVIEW
+    assert result.order.lineas == ()
+    assert result.order.pendientes[0].opciones == ("P-B", "P-C")
+    assert result.model_calls == 2
+    assert result.tools_used == ("buscar_producto",)
 
 
 def test_engine_errors_are_not_hidden_by_service(catalog):

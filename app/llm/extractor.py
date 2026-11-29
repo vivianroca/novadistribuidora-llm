@@ -119,6 +119,13 @@ class OrderExtractor:
         return self.extract_with_usage(messages).interpreted_order
 
     def extract_with_usage(self, messages: Sequence[str]) -> ExtractionResult:
+        result, _ = self.extract_with_usage_and_raw(messages)
+        return result
+
+    def extract_with_usage_and_raw(
+        self, messages: Sequence[str]
+    ) -> tuple[ExtractionResult, Any]:
+        """Valida como `extract_with_usage` y expone la respuesta solo al adaptador interno."""
         if isinstance(messages, (str, bytes)) or not isinstance(messages, Sequence):
             raise ExtractionInputError("mensajes debe ser una lista no vacía de textos")
         originals = tuple(messages)
@@ -138,6 +145,9 @@ class OrderExtractor:
         usage = ExtractionUsage()
         structured = raw
         if isinstance(raw, dict) and {"parsed", "raw"} <= raw.keys():
+            agent_failure = raw.get("react_failure")
+            if isinstance(agent_failure, ExtractionError):
+                raise agent_failure
             if raw.get("parsing_error") is not None or raw.get("parsed") is None:
                 raise InvalidStructuredOutputError(
                     "La respuesta del modelo no cumple el esquema de operaciones"
@@ -173,12 +183,15 @@ class OrderExtractor:
             )
             for operation in parsed.operaciones
         )
-        return ExtractionResult(
-            interpreted_order=InterpretedOrder(
-                es_pedido=parsed.es_pedido,
-                operaciones=sanitized_operations,
+        return (
+            ExtractionResult(
+                interpreted_order=InterpretedOrder(
+                    es_pedido=parsed.es_pedido,
+                    operaciones=sanitized_operations,
+                ),
+                usage=usage,
             ),
-            usage=usage,
+            raw,
         )
 
 
